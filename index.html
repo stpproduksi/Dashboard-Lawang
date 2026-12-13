@@ -9,26 +9,26 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <style>
   :root{
-    --bg:#0B1120;
-    --bg2:#070B14;
-    --card:#131A2B;
-    --card2:#0F1524;
-    --panel:#0D1322;
-    --line:#232C42;
-    --ink:#E7ECF7;
-    --mute:#8592AD;
+  --bg:#F3F9FB;
+  --bg2:#E7F0F3;
+  --card:#FFFFFF;
+  --card2:#F3F7F9;
+  --panel:#FFFFFF;
+  --line:#DCEEF2;
+  --ink:#1F2433;
+  --mute:#6B8894;
 
-    --c1:#22D3EE; /* cyan - Giling */
-    --c2:#34D399; /* emerald - WIP bahan */
-    --c3:#A78BFA; /* violet - WIP wip / thermo */
-    --c4:#818CF8; /* indigo - Extruder / Total Sheet */
-    --c5:#38BDF8; /* sky - Thermo */
-    --c6:#FBBF24; /* amber - waste */
-    --c7:#4ADE80; /* hijau - baik/ok */
-    --c8:#F87171; /* merah - waste/downtime */
-    --c9:#94A3B8; /* abu - lainnya */
+  --c1:#0EA5E9;
+  --c2:#10B981;
+  --c3:#8B5CF6;
+  --c4:#6366F1;
+  --c5:#06B6D4;
+  --c6:#F59E0B;
+  --c7:#22C55E;
+  --c8:#EF4444;
+  --c9:#64748B;
 
-    --grad: linear-gradient(135deg, var(--c1), var(--c4));
+  --grad: linear-gradient(135deg, var(--c1), var(--c4));
 }
   *{box-sizing:border-box;}
   html,body{margin:0;padding:0;height:100%;}
@@ -79,12 +79,12 @@
     cursor:pointer; border:1px solid transparent;
   }
   .tab .tab-ic{
-    width:24px; height:22px; border-radius:6px; background:#1B2438;
+    width:24px; height:22px; border-radius:6px; background:var(--card2);
     display:flex; align-items:center; justify-content:center;
     font-family:'Space Mono', monospace; font-size:9px; font-weight:700; color:var(--mute); flex:none;
   }
-  .tab:hover{ color:var(--ink); background:#151D30; }
-  .tab.active{ color:var(--ink); background:linear-gradient(90deg, rgba(34,211,238,.14), rgba(129,140,248,.08)); border-color:#2A3B57; }
+  .tab:hover{ color:var(--ink); background:var(--card2); }
+  .tab.active{ color:var(--ink); background:linear-gradient(90deg, rgba(34,211,238,.14), rgba(129,140,248,.08)); border-color:var(--line); }
   .tab.active .tab-ic{ background:var(--grad); color:#0B1120; }
 
   #statusLine{
@@ -133,7 +133,7 @@
     padding:8px 13px; font-size:11px; font-weight:700; letter-spacing:.02em; text-transform:uppercase;
     cursor:pointer; font-family:'Space Grotesk', sans-serif;
   }
-  .export-btn:hover{ background:#1B2438; }
+  .export-btn:hover{ background:var(--card2); }
 
   #content{ flex:1; overflow-y:auto; padding:22px 26px 44px; }
   .section{display:none;}
@@ -174,7 +174,7 @@
   .bars{ display:flex; flex-direction:column; gap:10px; }
   .bar-row{ display:flex; align-items:center; gap:10px; }
   .bar-name{ width:110px; font-size:11.5px; color:var(--ink); flex:none; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-  .bar-track{ flex:1; height:14px; background:#1B2438; border-radius:7px; overflow:hidden; }
+  .bar-track{ flex:1; height:14px; background:var(--line); border-radius:7px; overflow:hidden; }
   .bar-fill{ height:100%; border-radius:7px 0 0 7px; transition:width .5s ease; background-image:linear-gradient(180deg, rgba(255,255,255,.4), rgba(255,255,255,0) 45%, rgba(0,0,0,.22) 100%) !important; background-blend-mode:overlay !important; box-shadow:inset 0 1px 0 rgba(255,255,255,.3), inset 0 -1px 2px rgba(0,0,0,.3), 0 1px 2px rgba(0,0,0,.35); }
   .bar-val{ width:64px; text-align:right; font-family:'Space Mono', monospace; font-size:11px; color:var(--mute); flex:none; }
 
@@ -186,10 +186,10 @@
   tbody td{ padding:9px 10px; font-size:12.5px; border-bottom:1px solid #1B2438; font-family:'Space Mono', monospace; color:var(--ink); }
   tbody td.name{ font-family:'Space Grotesk', sans-serif; }
   tbody tr:last-child td{border-bottom:none;}
-  tbody tr:hover td{ background:#141C30; }
+  tbody tr:hover td{ background:var(--card2); }
 
   .gauge{ display:flex; align-items:center; gap:8px; min-width:150px; }
-  .gauge-track{ position:relative; flex:1; height:9px; background:#1B2438; border-radius:5px; overflow:hidden; }
+  .gauge-track{ position:relative; flex:1; height:9px; background:var(--line); border-radius:5px; overflow:hidden; }
   .gauge-fill{ height:100%; border-radius:5px 0 0 5px; width:0%; transition:width .5s ease; background-image:linear-gradient(180deg, rgba(255,255,255,.4), rgba(255,255,255,0) 45%, rgba(0,0,0,.22) 100%) !important; background-blend-mode:overlay !important; box-shadow:inset 0 1px 0 rgba(255,255,255,.3), inset 0 -1px 1px rgba(0,0,0,.3); }
   .gauge-num{ font-family:'Space Mono', monospace; font-size:11px; width:44px; text-align:right; color:var(--ink); }
 
@@ -213,6 +213,7 @@
 
   <div id="railTabs">
     <div class="tab active" data-tab="giling" onclick="dpSwitchTab('giling')"><span class="tab-ic">GL</span>Pemakaian Bahan</div>
+    <div class="tab" data-tab="alur" onclick="dpSwitchTab('alur')"><span class="tab-ic">AB</span>Alur Bahan</div>
     <div class="tab" data-tab="wip" onclick="dpSwitchTab('wip')"><span class="tab-ic">WP</span>WIP</div>
     <div class="tab" data-tab="thermo" onclick="dpSwitchTab('thermo')"><span class="tab-ic">TH</span>Thermo</div>
     <div class="tab" data-tab="trenTf" onclick="dpSwitchTab('trenTf')"><span class="tab-ic">TF</span>Performa Thermo</div>
@@ -270,6 +271,7 @@
 
   <div id="content">
     <div class="section active" id="sec-giling"></div>
+    <div class="section" id="sec-alur"></div>
     <div class="section" id="sec-wip"></div>
     <div class="section" id="sec-thermo"></div>
     <div class="section" id="sec-trenTf"></div>
@@ -282,7 +284,7 @@
 <div id="loading"><span>MEMUAT DATA...</span></div>
 
 <script>
-var PALETTE = ['#FF7A45','#3B82F6','#8B5CF6','#EC4899','#14B8A6','#F59E0B','#22C55E','#EF4444','#64748B'];
+var PALETTE = ['#FF7A45','#3B82F6','#8B5CF6','#EC4899','#14B8A6','#F59E0B','#22C55E','#EF4444','#64748B','#8BA49A','#D2C49E','#EC4899','#8B5CF6'];
 
 /* ---------------------------------------------------------------------
  *  Terangkan/gelapkan warna hex - dipakai untuk sisi/atas bentuk 3D
@@ -555,9 +557,6 @@ function dpPeriodeText_(sampleKey){
 
 /* ---------------------------------------------------------------------
  *  Line chart multi-series (SVG) untuk tren bulanan.
- *  Label bulan pertama rata kiri, label bulan terakhir rata kanan
- *  (bukan di-tengah-kan persis di ujung) supaya teksnya tidak
- *  kepotong tepi chart.
  *  datasets: [{ name, color, values: [n,n,...] }]
  *  months:   ['Jul 2026', 'Agu 2026', ...] (sejajar dengan values)
  * ------------------------------------------------------------------- */
@@ -685,8 +684,7 @@ function dpMiniLineChartHtml(title, values, months, threshold, opts){
 
 /* ---------------------------------------------------------------------
  *  Mini line chart 3 WARNA (khusus Tren TF): merah / kuning / hijau
- *  berdasarkan 2 batas (merahBatas, hijauBatas), bukan cuma 1 ambang
- *  batas hijau/merah seperti dpMiniLineChartHtml biasa.
+ *  berdasarkan 2 batas (merahBatas, hijauBatas).
  *  - nilai < merahBatas       -> merah
  *  - merahBatas s.d. sebelum hijauBatas -> kuning
  *  - nilai >= hijauBatas      -> hijau
@@ -708,7 +706,6 @@ function dpMiniLineChartHtml3_(title, values, months, merahBatas, hijauBatas, op
   var maxCandidate = values.reduce(function(m,v){ return Math.max(m, v||0); }, hijauBatas || 0);
   var maxVal = maxCandidate > 0 ? maxCandidate * 1.15 : 100;
 
-  function xPos(i){ return n <= 1 ? padL + innerW/2 : padL + (i/(n-1))*innerW; }
   function yPos(v){ return padT + innerH - ((v||0)/maxVal)*innerH; }
 
   var gap = 6;
@@ -807,6 +804,7 @@ function dpRenderAll(data){
   document.getElementById('stCount').textContent = totalRows;
 
   dpRenderGiling(data.giling);
+  dpRenderAlur(data.alurBahan);
   dpRenderWIP(data.wip, dpTrendMode.wip === 'all' ? data.wipTrend.all : data.wipTrend.filtered);
   dpRenderThermo(data.thermo, dpTrendMode.thermo === 'all' ? data.thermoTrend.all : data.thermoTrend.filtered);
   dpRenderTrenTf(dpTrendMode.trenTf === 'all' ? data.thermoTfPctTrend.all : data.thermoTfPctTrend.filtered);
@@ -839,6 +837,87 @@ function dpRenderGiling(d){
     html += '<tr><td class="name">' + r.category + '</td><td>' + dpFmt(r.shift1) + '</td><td>' + dpFmt(r.shift2) + '</td><td>' + dpFmt(r.shift3) + '</td><td>' + dpFmt(r.total) + '</td><td>' + dpFmt(r.waste) + '</td><td>' + dpGaugeHtml(r.pct, PALETTE[i % PALETTE.length]) + '</td></tr>';
   });
   html += '</tbody></table>';
+  el.innerHTML = html;
+}
+
+/* ---------------------------------------------------------------------
+ *  TAB ALUR BAHAN — urutan seperti tabel manual: Komposisi, Extruder,
+ *  Thermoforming, Stok Bahan, Stok WIP.
+ * ------------------------------------------------------------------- */
+/* ---------------------------------------------------------------------
+ *  TAB ALUR BAHAN — ringkasan dari tab Pemakaian Bahan, WIP, Thermo,
+ *  dan Extruder. Gaya mengikuti tab lain (stat-card, chart-card, table).
+ * ------------------------------------------------------------------- */
+function dpRenderAlur(d){
+  var el = document.getElementById('sec-alur');
+  if (!d || d.error) {
+    el.innerHTML = '<div class="err">' + (d && d.error ? d.error : 'Data alur bahan tidak tersedia.') + '</div>';
+    return;
+  }
+
+  function baris(label, nilai, opts){
+    opts = opts || {};
+    var style = opts.total ? 'font-weight:700;background:var(--card2);' : '';
+    var lbl = opts.indent ? '&nbsp;&nbsp;&nbsp;&nbsp;' + label : label;
+    return '<tr style="' + style + '"><td class="name">' + lbl + '</td>' +
+      '<td style="text-align:right;">' + (nilai === null || nilai === undefined ? '' : dpFmt(nilai, 2)) + '</td></tr>';
+  }
+  function barisPct(label, p){
+    return '<tr><td class="name" style="color:var(--mute);">' + label + '</td>' +
+      '<td>' + dpGaugeHtml(p, 'var(--c1)', 1) + '</td></tr>';
+  }
+  function kartu(judul, isi){
+    return '<div class="chart-card"><h3>' + judul + '</h3>' +
+      '<table><tbody>' + isi + '</tbody></table></div>';
+  }
+
+  var cekOk = Math.abs(d.wip.cek) < 0.5 && Math.abs(d.ext.cek) < 0.5;
+
+  var html = '<h2>Ringkasan - Alur Bahan</h2>';
+  html += '<div class="stat-row">' +
+    '<div class="stat-card"><div class="k">Pemakaian Bahan</div><div class="v accent">' + dpFmt(d.bahan.pemakaian) + '</div></div>' +
+    '<div class="stat-card"><div class="k">Sheet Baik Extruder</div><div class="v good">' + dpFmt(d.ext.baik) + '</div></div>' +
+    '<div class="stat-card"><div class="k">Sheet Baik Thermo</div><div class="v good">' + dpFmt(d.tf.baik) + '</div></div>' +
+    '<div class="stat-card"><div class="k">Jumlah WIP</div><div class="v accent">' + dpFmt(d.wip.jumlah) + '</div></div>' +
+    '</div>';
+
+  html += '<div class="chart-row">';
+  html += kartu('Komposisi',
+    baris('Resin', d.komposisi.resin) +
+    baris('Avalan', d.komposisi.avalan) +
+    baris('Total', d.komposisi.total, { total: true }) +
+    barisPct('Persentase', 100));
+  html += kartu('Extruder',
+    baris('Sheet Baik', d.ext.baik) +
+    baris('BS', d.ext.bs) +
+    baris('Total', d.ext.total, { total: true }) +
+    barisPct('Persentase Baik', d.ext.pctBaik));
+  html += kartu('Thermoforming',
+    baris('Sheet Baik', d.tf.baik) +
+    baris('FG', d.tf.fg) +
+    baris('BS', d.tf.bs) +
+    barisPct('Persentase FG', d.tf.pctFg));
+  html += '</div>';
+
+  html += '<div class="chart-row">';
+    html += kartu('Stok Bahan',
+    baris('Stok Awal Bahan', d.bahan.awalTotal) +
+    baris('Pembelian Resin', d.bahan.belResin) +
+    baris('Pembelian Avalan', d.bahan.belAvalan) +
+    baris('Stok Akhir Bahan', d.bahan.akhirTotal) +
+    baris('Pemakaian Bahan', d.bahan.pemakaian, { total: true }));
+  html += kartu('Stok WIP',
+    baris('Stok Awal WIP', d.wip.awal) +
+    baris('Stok WIP Akhir', d.wip.akhir) +
+    baris('Selisih', d.wip.selisih) +
+    baris('FG', d.wip.fg) +
+    baris('Jumlah', d.wip.jumlah, { total: true }));
+  html += '</div>';
+
+  html += '<div class="note">Cek pemakaian vs jumlah WIP: ' + dpFmt(d.wip.cek, 2) +
+    ' · Cek extruder vs pemakaian: ' + dpFmt(d.ext.cek, 2) +
+    (cekOk ? ' (sesuai)' : ' (belum sesuai, periksa data sumber)') + '</div>';
+
   el.innerHTML = html;
 }
 
@@ -942,9 +1021,8 @@ function dpRenderThermo(d, trend){
 }
 
 /* ---------------------------------------------------------------------
- *  TAB TREN TF — satu mini chart per mesin TF, supaya tidak ada garis
- *  numpuk / warna mirip. Rumus: % = (Total Tonase / Total Pemakaian
- *  Sheet) * 100. Titik hijau = di atas ambang batas, merah = di bawah.
+ *  TAB TREN TF — satu mini chart per mesin TF.
+ *  Rumus: % = (Total Tonase / Total Pemakaian Sheet) * 100.
  * ------------------------------------------------------------------- */
 function dpRenderTrenTf(trend){
   var el = document.getElementById('sec-trenTf');
