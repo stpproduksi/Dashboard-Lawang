@@ -985,6 +985,8 @@ function dpRenderThermo(d, trend){
     '<div class="stat-card"><div class="k">Total Hasil /Box</div><div class="v">' + dpFmt(s.sheetNaik) + '</div></div>' +
     '<div class="stat-card"><div class="k">Total Pemakaian Sheet</div><div class="v">' + dpFmt(s.pemakaianSheet) + '</div></div>' +
     '<div class="stat-card"><div class="k">Total Tonase</div><div class="v accent">' + dpFmt(s.tonase,2) + '</div></div>' +
+    '<div class="stat-card"><div class="k">BS Skalaton</div><div class="v bad">' + dpFmt(s.bsSkalaton,2) + '</div></div>' +
+    '<div class="stat-card"><div class="k">Waste</div><div class="v bad">' + dpFmt(s.waste,2) + '</div></div>' +
     '<div class="stat-card"><div class="k">% Tonase / Pemakaian Sheet (Grand)</div><div class="v ' + grandCls + '">' + dpFmt(s.pct,2) + '%</div></div>' +
     '</div>';
   html += '<div class="chart-row"><div class="chart-card" style="flex:1 1 100%;"><h3>Percentage per Mesin TF (Tonase : Pemakaian Sheet) - Merah &lt; ' + merahBatas + '%, Kuning ' + merahBatas + '-' + dpFmt(hijauBatas-0.01,2) + '%, Hijau &ge; ' + hijauBatas + '%</h3>' + dpBarsHtml(pctBars,2) + '</div></div>';
